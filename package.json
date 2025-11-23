@@ -1,0 +1,71 @@
+{
+  "name": "google-style-light",
+  "displayName": "Google Style Light",
+  "description": "Lightweight Google Style Guide checker",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.106.1"
+  },
+  "categories": [
+    "Linters"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/src/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "google-style-light.showStyleInfo",
+        "title": "Show Style Information",
+        "category": "Google Style"
+      },
+      {
+        "command": "google-style-light.convertToSnakeCase",
+        "title": "Convert to snake_case",
+        "category": "Google Style"
+      },
+      {
+        "command": "google-style-light.convertToPascalCase",
+        "title": "Convert to PascalCase",
+        "category": "Google Style"
+      },
+      {
+        "command": "google-style-light.convertToKConstant",
+        "title": "Convert to kConstant", 
+        "category": "Google Style"
+      },
+      {
+        "command": "google-style-light.applyFix",
+        "title": "Apply Fix",
+        "category": "Google Style"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "google-style-light.convertToSnakeCase",
+          "group": "navigation"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "pretest": "npm run compile && npm run lint",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.106.1",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "22.x",
+    "typescript-eslint": "^8.46.3",
+    "eslint": "^9.39.1",
+    "typescript": "^5.9.3",
+    "@vscode/test-cli": "^0.0.12",
+    "@vscode/test-electron": "^2.5.2"
+  }
+}
